@@ -19,4 +19,19 @@
 ### Define a Procfile
 * A procfile is a text file in the root directory of your application that declares what command should be executed to open your app
 
+
+### Declare App Dependencies
+* To create an app type ```$npm init --yes```
+* Then do an ```$ npm install``` to install the appropriate node version with its dependencies.
+
+### Run the App Locally
+* ```$ heroku local web``` to run your app locally.  This will examine the Procfile and determine what to run.  Exit using ```$ Ctrl C```
+
+### Push Local Changes
+* First, you'll want to add some changes using ```$ npm install <what you're installing>```
+* Test it locally with ```$ npm install``` and ```$heroku local```
+* Next, do an ACP like you normal would, make sure to push like so ```$ git push heroku master```
+
+
+
 Source: https://devcenter.heroku.com/articles/getting-started-with-nodejs
