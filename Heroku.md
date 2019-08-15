@@ -1,4 +1,4 @@
-### To get started with get you will need to set up:
+### To get started with Heroku you will need to set up:
 * Git
 * Node
 * npm
