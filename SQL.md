@@ -87,6 +87,7 @@ VALUES
 // so if search was 'boston', 'boston' would replace $1
 [newLocation.search_query, newLocation.formatted_query, newLocation.latitude, newLocation.longitude]
 )
+```
 * Client is the one that starts the request and asks questions to postgresql
 * 5432 is where our postgres lives
 
