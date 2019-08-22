@@ -79,9 +79,9 @@ DATABASE_URL=postgres://localhost:5432/DBNAME
 client.query(
 // javascript has nothing to do with making this work
 // first arg
-`INSERT INTO locations (search_query, formatted_query, latitude, longitude)
+INSERT INTO locations (search_query, formatted_query, latitude, longitude)
 VALUES
-($1, $2, $3, $4);`,
+($1, $2, $3, $4);,
 //2nd arg
 // $1 will be replaced with the value of the first index of my 2nd argument array (newLocation.search_query)
 // so if search was 'boston', 'boston' would replace $1
