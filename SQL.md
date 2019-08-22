@@ -62,7 +62,7 @@ $ npm install -S pg
 
 ```
 const pg - require('pg')
-const client = new pg.Client('process.env.DATABASE_URL');
+const client = new pg.Client(process.env.DATABASE_URL);
 // need to tell client to connect
 client.connect();
 // capture any errors on postgres side and log them in javascript
