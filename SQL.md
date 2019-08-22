@@ -43,7 +43,7 @@ CREATE TABLE locations (
   latitude NUMERIC(10,7),
   longitude NUMERIC(10,7)
 );
-
+// do not need this part for lab, just to test if things work
 INSERT INTO locations (search_query, formatted_query, latitude, longitude)
 VALUES
 ('las vegas', 'Las VEGASSS', 33.3333333, 122.222222);
@@ -52,3 +52,68 @@ VALUES
 OR
 * ``` psql -f schema.sql -d city_explorer``` -d is database, city_explorer is where you want the file to run
 
+#### 
+pg postgres package, lets us talk to postgres
+```
+$ npm install -S pg
+```
+
+```
+const pg - require('pg')
+const client = new pg.Client('process.env.DATABASE_URL');
+// need to tell client to connect
+client.connect();
+// capture any errors on postgres side and log them in javascript
+client.on('error, (error) => console.error(error);s
+```
+* in .env put in 
+```
+DATABASE_URL=postgres://localhost:5432/DBNAME
+```
+* in superagent.get
+```
+// SQL INSERTION
+// client.query takes two arguments, a sql query and values
+client.query(
+// javascript has nothing to do with making this work
+// first arg
+`INSERT INTO locations (search_query, formatted_query, latitude, longitude)
+VALUES
+($1, $2, $3, $4);`,
+//2nd arg
+// $1 will be replaced with the value of the first index of my 2nd argument array (newLocation.search_query)
+// so if search was 'boston', 'boston' would replace $1
+[newLocation.search_query, newLocation.formatted_query, newLocation.latitude, newLocation.longitude]
+)
+* Client is the one that starts the request and asks questions to postgresql
+* 5432 is where our postgres lives
+
+```
+\c city_explorer
+SELECT * from Locations
+// to see all of the search queries that have been made
+// client.query makes this possible
+```
+
+* A much cleaner way to write this
+```
+const sqlQueryInsert = `INSERT INTO locations (search_query, formatted_query, latitude, longitude)
+VALUES
+($1, $2, $3, $4);`,
+const valuesArray = [newLocation.search_query, newLocation.formatted_query, newLocation.latitude, newLocation.longitude]
+// client.query takes in a string and array and smooshes them into a proper sql statement 
+client.query(sqlQueryInsert, valuesArray);
+```
+* Before all of this, in app.get
+```
+client.query(`SELECT * FROM locations WHERE search_query=$1`, [searchQuery]).then(sqlResult => {
+  // if it exists in the database, give it to the front end (this helps to avoid redundancies in your table)
+  if(sqlResult.rowCount > 0){
+    response.send(sqlResult.rows[0])
+    
+  } else {
+    //if not, wrap the closing of this else statement around everything else in app.get
+  }
+})
+```
+* pg constructs stuff into an object
