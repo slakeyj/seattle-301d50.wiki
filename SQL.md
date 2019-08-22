@@ -108,6 +108,7 @@ client.query(sqlQueryInsert, valuesArray);
 ```
 client.query(`SELECT * FROM locations WHERE search_query=$1`, [searchQuery]).then(sqlResult => {
   // if it exists in the database, give it to the front end (this helps to avoid redundancies in your table)
+  // way more efficient
   if(sqlResult.rowCount > 0){
     response.send(sqlResult.rows[0])
     
