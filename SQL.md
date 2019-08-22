@@ -1,3 +1,5 @@
+* have search query in all tables
+
 * ```$ brew services start postgress```
 * ```$ psql ``` opens up database
 * ```$ \l``` to view all databases
@@ -97,9 +99,10 @@ SELECT * from Locations
 
 * A much cleaner way to write this
 ```
-const sqlQueryInsert = `INSERT INTO locations (search_query, formatted_query, latitude, longitude)
+// don't forget ticks
+const sqlQueryInsert = INSERT INTO locations (search_query, formatted_query, latitude, longitude)
 VALUES
-($1, $2, $3, $4);`,
+($1, $2, $3, $4);,
 const valuesArray = [newLocation.search_query, newLocation.formatted_query, newLocation.latitude, newLocation.longitude]
 // client.query takes in a string and array and smooshes them into a proper sql statement 
 client.query(sqlQueryInsert, valuesArray);
