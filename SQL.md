@@ -114,6 +114,7 @@ client.query(SELECT * FROM locations WHERE search_query=$1, [searchQuery]).then(
   // if it exists in the database, give it to the front end (this helps to avoid redundancies in your table)
   // way more efficient
   if(sqlResult.rowCount > 0){
+    // don't copy paste this, you don't need all of the results
     response.send(sqlResult.rows[0])
     
   } else {
