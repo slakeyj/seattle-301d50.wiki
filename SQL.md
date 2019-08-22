@@ -7,7 +7,7 @@
 * ```$ \dt``` shows tables
 * ```$ \d locations``` describes location tables, can build a handlebars template based on these
 
-* ``` psql -f schema.sql -d city_explorer``` -d is database, city_explorer is where you want the file to run
+* ``` psql -f schema.sql -d city_explorer``` -d is database, city_explorer is where you want the file to run (MUST DO THIS WITHIN FOLDER YOU WANT THIS TO COME FROM)
 * Case is not read by postgresql, camel case doesn't work well. use snake_case
 * ```SELECT * FROM locations;``` to see all
 * **Conditions** ```SELECT * FROM locations where search_query='boston';``` 
