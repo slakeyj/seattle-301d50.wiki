@@ -6,6 +6,8 @@
 * ```\c city_explorer``` to open that database
 * ```$ \dt``` shows tables
 * ```$ \d locations``` describes location tables, can build a handlebars template based on these
+
+* ``` psql -f schema.sql -d city_explorer``` -d is database, city_explorer is where you want the file to run
 * Case is not read by postgresql, camel case doesn't work well. use snake_case
 * ```SELECT * FROM locations;``` to see all
 * **Conditions** ```SELECT * FROM locations where search_query='boston';``` 
@@ -51,8 +53,7 @@ VALUES
 ('las vegas', 'Las VEGASSS', 33.3333333, 122.222222);
 ```
 * Can copy/paste into terminal
-OR
-* ``` psql -f schema.sql -d city_explorer``` -d is database, city_explorer is where you want the file to run
+
 
 #### 
 pg postgres package, lets us talk to postgres
