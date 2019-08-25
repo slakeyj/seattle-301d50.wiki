@@ -76,7 +76,7 @@ This makes foo available in our index.ejs file.  So in your index.ejs file you c
  ```
 var expressLayouts = require('express-ejs-layouts');
 app.use(expressLayouts);
-
+```
 * Create a layout.ejs file
 * You can create your typical html file layout and then add in things like:
 ```
