@@ -33,5 +33,16 @@
 * Next, do an ACP like you normal would, make sure to push like so ```$ git push heroku master```
 
 
+#### Notes from Lena
+In 'resources' tab
+In the 'add on'
+Search: heroku postgress
+Click on the free version
+Go to the 'settings' tab
+Click on 'reveal config vars'
+Your postgres url should be there
+Add your API variables and keys from your .env
+In your terminal: heroku pg:psql -f schema.sql -a HEROKU_APP_NAME
+
 
 Source: https://devcenter.heroku.com/articles/getting-started-with-nodejs
