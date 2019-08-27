@@ -38,3 +38,9 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => { console.log(`app is up on PORT ${PORT}`) });
 
 ```
+
+
+#### EJS
+* EJS is a server side templating library
+* ```npm install ejs```
+* ```<%= %>```  : Evaluates the javascript and prints the value onto the page 
